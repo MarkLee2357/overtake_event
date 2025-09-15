@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>외부행사 개인정보·광고수신 동의 (모바일 폼)</title>
+<style>
+  :root { --fg:#111; --muted:#666; --bg:#fff; --accent:#0b5fff; }
+  *{box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,Apple SD Gothic Neo,Malgun Gothic,sans-serif;}
+  body{margin:0;background:var(--bg);color:var(--fg);}
+  .wrap{max-width:720px;margin:0 auto;padding:20px 16px 40px;}
+  h1{font-size:22px;margin:8px 0 4px;line-height:1.25}
+  .meta{font-size:12px;color:var(--muted);margin-bottom:12px;text-align:left}
+  .card{border:1px solid #e5e5e5;border-radius:12px;padding:14px;margin-top:12px}
+  label{display:block;font-size:14px;margin:12px 0 6px}
+  input[type="text"], input[type="email"], input[type="tel"]{width:100%;padding:12px;border:1px solid #d0d0d0;border-radius:10px;font-size:16px}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .row > div{flex:1 1 280px}
+  .consent{margin-top:6px}
+  .consent label{display:flex;align-items:flex-start;gap:10px;margin:8px 0;font-size:14px;line-height:1.35}
+  .consent input[type="checkbox"]{width:18px;height:18px;transform:translateY(2px)}
+  details{margin:4px 0 0}
+  details summary{cursor:pointer;color:var(--accent);font-size:13px}
+  .btn{display:inline-block;background:var(--accent);color:#fff;border:none;border-radius:10px;padding:14px 16px;font-size:16px;margin-top:12px;cursor:pointer}
+  .btn.secondary{background:#f0f0f0;color:#111}
+  .muted{color:var(--muted)}
+  .success{background:#f6fff2;border:1px solid #d9f5c8;padding:14px;border-radius:12px;margin-top:14px}
+  .note{font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>외부행사 개인정보·광고수신 동의</h1>
+  <div class="meta">버전 v2025-09-15-3 · 보유기간: 행사 종료 후 최대 1년</div>
+
+  <form id="consentForm">
+    <div class="card">
+      <div class="row">
+        <div>
+          <label for="name">성명*</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+        <div>
+          <label for="org">회사/소속 (선택)</label>
+          <input type="text" id="org" name="org">
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label for="email">이메일*</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+        <div>
+          <label for="phone">휴대폰*</label>
+          <input type="tel" id="phone" name="phone" required placeholder="010-0000-0000">
+        </div>
+      </div>
+    </div>
+
+    <div class="card consent">
+      <strong>① [필수] 개인정보 수집·이용 동의</strong>
+      <label><input type="checkbox" id="consent_required" required> 
+        <span>행사 운영 및 문의 대응을 위해 이름/이메일/휴대폰을 수집·이용합니다. 보유기간: 행사 종료 후 최대 1년(또는 동의 철회 시 즉시 파기). 동의를 거부할 권리가 있으며, 거부 시 현장 안내·추첨 참여가 제한될 수 있습니다.</span>
+      </label>
+      <details><summary>자세히 보기</summary>
+        <div class="note">
+          <div>목적: 행사 운영/문의 대응 및 사후 일반 안내(비광고)</div>
+          <div>수집 항목: 이름, 이메일, 휴대폰 (선택: 회사/소속)</div>
+          <div>보유·이용 기간: 행사 종료 후 최대 1년 (또는 동의 철회 시 즉시 파기)</div>
+          <div>권리: 열람·정정·삭제·처리정지·동의철회 가능</div>
+          <div>문의/철회: [귀사 고객센터/이메일 기입]</div>
+          <div>제3자 제공: 없음. 처리위탁 시 수탁사·업무범위 고지</div>
+        </div>
+      </details>
+    </div>
+
+    <div class="card consent">
+      <strong>② [선택] 광고성 정보 수신 동의 (이메일·SMS)</strong>
+      <label><input type="checkbox" id="consent_email"> <span>이메일 수신 동의</span></label>
+      <label><input type="checkbox" id="consent_sms"> <span>SMS 수신 동의</span></label>
+      <label><input type="checkbox" id="consent_night" disabled> <span>야간(21:00~08:00) 수신 동의 (선택; 위 채널 동의 시 적용)</span></label>
+      <div class="note">수신거부는 각 메시지 하단의 방법으로 언제든 가능</div>
+    </div>
+
+    <button class="btn" type="submit">동의하고 제출</button>
+    <button class="btn secondary" type="button" id="exportCsvBtn">CSV 내보내기</button>
+
+    <div id="result" class="success" style="display:none"></div>
+    <div class="note" style="margin-top:10px">※ 실제 운영에서는 이 폼의 데이터를 사내/외부 설문·CRM으로 전송하도록 action URL을 설정하세요.</div>
+  </form>
+
+  <div class="note" style="margin-top:16px">
+    정책/문의 링크: <a href="#" id="policyLink">[개인정보 처리방침 URL 삽입]</a> · <a href="#" id="contactLink">[문의/철회 이메일]</a>
+  </div>
+</div>
+
+<script>
+(function() {
+  const form = document.getElementById('consentForm');
+  const emailCk = document.getElementById('consent_email');
+  const smsCk = document.getElementById('consent_sms');
+  const nightCk = document.getElementById('consent_night');
+  const result = document.getElementById('result');
+  const exportBtn = document.getElementById('exportCsvBtn');
+
+  function toggleNight() {
+    nightCk.disabled = !(emailCk.checked || smsCk.checked);
+    if (nightCk.disabled) nightCk.checked = false;
+  }
+  emailCk.addEventListener('change', toggleNight);
+  smsCk.addEventListener('change', toggleNight);
+
+  const KEY = 'ottm_event_consent_entries';
+
+  function loadEntries() {
+    try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch(e) { return []; }
+  }
+  function saveEntries(arr) {
+    localStorage.setItem(KEY, JSON.stringify(arr));
+  }
+
+  function normalizePhone(v) {
+    v = v.replace(/[^0-9]/g, '');
+    if (v.length === 11) return v.replace(/(\d{3})(\d{4})(\d{4})/, '$1-$2-$3');
+    if (v.length === 10) return v.replace(/(\d{3})(\d{3})(\d{4})/, '$1-$2-$3');
+    return v;
+  }
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+
+    const now = new Date();
+    const entry = {
+      version: "v2025-09-15-3",
+      timestamp_iso: now.toISOString(),
+      name: document.getElementById('name').value.trim(),
+      org: document.getElementById('org').value.trim(),
+      email: document.getElementById('email').value.trim(),
+      phone: normalizePhone(document.getElementById('phone').value.trim()),
+      consent_required: document.getElementById('consent_required').checked,
+      consent_email: emailCk.checked,
+      consent_sms: smsCk.checked,
+      consent_night: nightCk.checked
+    };
+
+    const entries = loadEntries();
+    entries.push(entry);
+    saveEntries(entries);
+
+    result.style.display = 'block';
+    result.innerHTML = "<strong>제출 완료!</strong><br>접수 시각: " + now.toLocaleString() + "<br>접수 건수: " + entries.length;
+    form.reset();
+    toggleNight();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  exportBtn.addEventListener('click', function() {
+    const entries = loadEntries();
+    if (!entries.length) { alert('내보낼 데이터가 없습니다.'); return; }
+    const headers = Object.keys(entries[0]);
+    const rows = [headers.join(',')];
+    entries.forEach(e => {
+      rows.push(headers.map(h => '"' + String(e[h] ?? '').replace(/"/g,'""') + '"').join(','));
+    });
+    const blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'event_consent_export.csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  });
+})();
+</script>
+</body>
+</html>
